@@ -6,6 +6,16 @@ Generate disposable synthetic datasets for comparing Windows file-copy utilities
 
 Use an empty dedicated output directory: rerunning may overwrite test files with the same names. Free-space checks are advisory, and the Full preset needs adequate disk capacity.
 
+
+## First reproducible copy comparison
+
+1. Pick an empty dedicated source directory on a drive with enough free space. Start with **Light** (not Full): `.\Generate-TestFiles.ps1 -TargetDir "D:\CopyBench-Source" -Preset Light`.
+2. Inspect the generated subdirectories and file sizes before copying. Use a separate empty destination, e.g. `E:\CopyBench-Target-A`. Do not point the generator at any business folder.
+3. Compare each copy tool using the exact same source files, equivalent options, destination drive and verification policy. Use a separate empty destination for each run; record elapsed time and actual transferred bytes.
+4. If you repeat the test, account for disk cache, thermal throttling and background I/O. Separate small-file processing and large-file throughput rather than hiding both in one average.
+
+If generation is interrupted or disk space becomes insufficient, remove only the disposable benchmark folder you created, choose a smaller preset, then regenerate. The generator prepares inputs and does not calculate benchmark scores.
+
 ## Quick start
 
 From the repository directory in Windows PowerShell 5.1 or PowerShell 7 (the script has a UTF-8 BOM):
